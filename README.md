@@ -111,3 +111,7 @@ No dependencies. The tests run the CLI against a local stub server.
 ## License
 
 [Apache-2.0](LICENSE)
+
+---
+
+Also by the author: [Yasna](https://yasna.bot) - a personal AI assistant for work and family in Telegram and MAX.
