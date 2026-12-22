@@ -1,0 +1,86 @@
+# Values of this review. An edit here changes no file: /brewcode:superreview-setup upgrade "<what changed>" does.
+@@ PROJECT_NAME
+brewpage-cli
+@@ ARBITER_AGENT
+general-purpose
+@@ SCOPE_AGENT
+task-tracker
+@@ TRACKER_LABEL
+.claude/features board and GitHub issues (read-only)
+@@ SPEC_LOCATION
+.claude/features/tasks/*/spec*.md, .claude/features/tasks/*/design.md
+@@ PLAN_LOCATION
+.claude/features/**
+@@ POLICY_LOCATION
+AGENTS.md, CLAUDE.md, .claude/rules/**, .claude/convention/**
+@@ TEAM_NOTE
+scripts of users and the Homebrew formula in another repository consume the surfaces below
+@@ PATHSPEC
+'*.js' '*package.json' '.github/workflows/*.yml'
+@@ BOARD_DIRS
+'.claude/features'
+@@ TASK_ID_RE
+(T|BUG|M)-[A-Z0-9]+(-[A-Z0-9]+)*
+@@ FILE_GROUP_MAP
+| Group | Paths | Agent |
+|---|---|---|
+| cli | `bin/**`, `src/**`, `README.md` | `cli-developer` |
+| tests | `test/**` | `cli-tester` |
+| delivery | `.github/workflows/**`, `package.json`, `RELEASE-NOTES.md`, `LICENSE` | `release-engineer` |
+| rest | every other path | DEGRADED -> Explore |
+@@ RULE_POINTER_TABLE
+| File | What it decides |
+|---|---|
+| `AGENTS.md` | entry points, unlisted by default, stdout, no dependencies, package contents, exact action tags |
+| `CLAUDE.md` | only points to `AGENTS.md` |
+| `.claude/convention/project-architecture.md` | where things live, import direction, release traps, deviations that stay |
+| `.claude/convention/reference-patterns.md` | which function to copy for an option, check, error, request or receipt |
+| `.claude/convention/testing-conventions.md` | form of a test case, helpers, stub |
+| `.claude/rules/convention.md` | when to open which convention document |
+| `.claude/rules/semble-first.md` | which search tool answers which question |
+| `.claude/rules/tasks.md` | how tasks on the board are changed |
+@@ FOCUS_TABLE
+| Rank | Focus |
+|---|---|
+| 1 | correctness |
+| 2 | architecture and borders |
+| 3 | reuse |
+| 4 | pinned versions |
+| 5 | business requirements |
+@@ SHARED_SURFACES_TABLE
+| Surface | Paths | Who depends on it |
+|---|---|---|
+| Command line: options, stdout, exit codes | `src/cli.js`, `src/api.js`, `README.md` | scripts of users, the Homebrew formula test |
+| Receipts file format and location | `src/receipts.js` | users who edit or delete a publication later |
+| Client headers and API requests | `src/api.js` | the BrewPage API, which counts publishes by client |
+| Package manifest and file list | `package.json`, `.github/workflows/ci.yml` | npm and Homebrew installs |
+| Release and publish workflows | `.github/workflows/release.yml`, `.github/workflows/npm-publish.yml` | GitHub Releases, npm |
+@@ GATES
+gate test . - npm test
+gate pack . - npm pack --dry-run --json
+@@ PROJECT_INVARIANTS_TABLE
+| Invariant | This project | Drift signal |
+|---|---|---|
+| Planned scale | one command, one publication per run, for terminal users of a public service (`README.md`); load is not stated in this project | `intent#scale`: queues, worker pools, caches or batch uploads in `src/` |
+| Testing policy | one table of cases in `test/cli.test.js`, run in process against the local stub `test/stub.js` with temporary receipts (`AGENTS.md`, `.claude/convention/testing-conventions.md`) | `intent#tests`: a mocked `fetch`, a call to the live service, a second test file for one more case |
+| Dependency policy | no dependencies, Node 22+ (`AGENTS.md`, `package.json`) | `intent#deps`: `dependencies` or `devDependencies` in `package.json`, a new lock file |
+| File layout policy | entry `bin/brewpage.js`, logic in `src/`; the package holds exactly the files listed in `.github/workflows/ci.yml` (`AGENTS.md`) | `intent#files`: a new `src/` file for a few lines, an agent guide inside the npm package |
+| Architecture stance | imports run `src/cli.js` to `src/receipts.js` to `src/api.js`, never back; `src/api.js::send` is the only place that calls `fetch` (`.claude/convention/project-architecture.md`, `.claude/convention/reference-patterns.md`) | `intent#arch`: a class or client layer around `send`, a plugin or command framework |
+@@ DRIFT_EXAMPLES_TABLE
+| Rule | Looks like here |
+|---|---|
+| `intent#deps` | an argument parser package next to `src/cli.js::OPTIONS` |
+| `intent#policy` | a publication that is public without `--public`, or anything but the link on stdout after a publish |
+| `intent#scope` | a new option in `src/cli.js::OPTIONS` that nobody asked for, delivered with a bug fix |
+| `intent#indirection` | a wrapper with one caller around `src/api.js::send` or `src/receipts.js::saveReceipt` |
+| `intent#artifacts` | a receipt, an owner token or a packed `.tgz` left in the repository |
+| `intent#skip` | an option added to the code but not to `src/cli.js::HELP` and the table in `README.md` |
+@@ EVIDENCE_COMMANDS_BASH
+```bash
+git diff --stat 'origin/main...HEAD'
+git log --format='%h %s' 'origin/main..HEAD'
+git status --short
+git diff --name-only --diff-filter=A 'origin/main...HEAD'
+git diff 'origin/main...HEAD' -- 'package.json'
+git ls-files 'test/*.test.js' | wc -l
+```
