@@ -25,7 +25,11 @@ shasum -a 256 -c SHA256SUMS
 npm install -g ./brewpage-0.1.1.tgz
 ```
 
-npm: coming soon.
+From npm (Node.js 22 or newer):
+
+```bash
+npm install -g brewpage@0.1.1
+```
 
 ## Usage
 

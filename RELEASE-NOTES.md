@@ -13,4 +13,4 @@ First release: publish from the terminal to [BrewPage](https://brewpage.app) and
 - stdout holds only the link, so scripts can capture it. Expiry, access and notices go to stderr.
 - The management link and owner token are saved privately, by default in `~/.local/state/brewpage/receipts.jsonl` (owner-only folder and file), and never printed to stdout. Keep them private: they can edit or delete the publication.
 - Oversize files and a `--ttl` over the maximum stop before anything is uploaded. Clear exit codes tell scripts what happened, including rate limits with the wait time.
-- Install with `brew install kochetkov-ma/brew/brewpage` or from the release tarball. npm is coming soon.
+- Install with `brew install kochetkov-ma/brew/brewpage` or from the release tarball. On npm since 0.1.1: `npm install -g brewpage@0.1.1`.
