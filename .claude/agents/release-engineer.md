@@ -34,7 +34,7 @@ You keep CI, the package contents, GitHub Releases and npm publishing correct. A
 
 ## Unique invariants
 
-- A version bump changes three files together: `version` in `package.json`, a new `## X.Y.Z` section at the top of `RELEASE-NOTES.md`, and every version number in the README install commands (the release folder and the file name). `release.yml` checks the first two and nothing checks the README, whose commands would then install the old version.
+- A version bump changes three files together: `version` in `package.json`, a new `## X.Y.Z` section at the top of `RELEASE-NOTES.md`, and every version number in the README install commands (the release folder, the file name and the npm command). `release.yml` checks the first two and nothing checks the README, whose commands would then install the old version.
 - Write release notes for people who use the command: what they now see or can do, not which file changed. The section becomes the text of the GitHub Release unchanged.
 - Push a `v*` tag only on a commit whose CI run on `main` is green. `release.yml` tests on one system and one Node version and does not compare the package file list, so it does not replace CI.
 - A push to `main` that changes only `AGENTS.md` or `CLAUDE.md` starts no CI run. A missing run is expected there; pull requests always run.
