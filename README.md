@@ -102,6 +102,7 @@ The CLI sends BrewPage only your content, its file name and your options. Every 
 - [Help](https://brewpage.app/help)
 - [MCP setup and integrations](https://brewpage.app/integrations#remote-mcp): publish from Claude, ChatGPT and other AI clients
 - [Guide for LLMs](https://brewpage.app/llms.txt)
+- [brewpage-templates](https://github.com/kochetkov-ma/brewpage-templates): code of the 27 official templates, one HTML file each, such as games, forms, polls and planners that save what visitors enter
 - Feedback: [info@brewpage.app](mailto:info@brewpage.app) or [GitHub issues](https://github.com/kochetkov-ma/brewpage-cli/issues)
 
 ## Development
