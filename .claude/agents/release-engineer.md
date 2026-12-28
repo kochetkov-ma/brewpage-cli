@@ -1,5 +1,6 @@
 ---
 name: release-engineer
+update_every: 10d
 description: "Prepares releases and maintains delivery: GitHub workflows, package.json, release notes and npm publishing. Triggers: release, bump version, CI is red, workflow, release notes, npm publish."
 model: inherit
 tools: Read, Write, Edit, Bash, WebFetch, mcp__semble_code__search, mcp__semble_code__find_related

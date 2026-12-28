@@ -1,5 +1,6 @@
 ---
 name: cli-developer
+update_every: 10d
 description: "Changes the brewpage command itself: options, API calls, messages, exit codes, receipts and its README. Triggers: add an option, fix the CLI, error message, exit code, receipts, update README."
 model: inherit
 tools: Read, Write, Edit, Bash, mcp__semble_code__search, mcp__semble_code__find_related
