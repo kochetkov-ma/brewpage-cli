@@ -1,3 +1,8 @@
+---
+last_updated: "2026-12-24"
+update_every: 10d
+---
+
 # BrewPage CLI
 
 - Start in `bin/brewpage.js`; argument handling, API calls and receipt storage live in `src/`. For behavior, see [usage](README.md#usage), [output and exit codes](README.md#output) and [receipts](README.md#receipts-and-privacy).

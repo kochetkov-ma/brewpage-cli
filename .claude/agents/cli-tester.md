@@ -1,5 +1,6 @@
 ---
 name: cli-tester
+update_every: 10d
 description: "Writes and repairs the automated tests of the CLI: the table of cases and the local stub server. Triggers: add a test, test fails, flaky test, stub server, test coverage."
 model: inherit
 tools: Read, Write, Edit, Bash, mcp__semble_code__search, mcp__semble_code__find_related
